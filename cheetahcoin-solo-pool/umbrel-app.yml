@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Cheetahcoin Solo Pool
-version: "1.0.3"
+version: "1.0.4"
 tagline: Solo mine Cheetahcoin on your own node
 icon: https://raw.githubusercontent.com/cdonnachie/cheetahcoin-umbrel-app-store/main/gallery/cheetahcoin-solo-pool/icon.png
 description: >-
@@ -34,7 +34,13 @@ description: >-
   The pool makes no connection anywhere but your node. Cheetahcoin Core has to be fully
   synchronised before the pool can hand out work.
 releaseNotes: >-
-  When the difficulty falls to 1 after a retarget and blocks come about every second, a block
+  Accepted, Rejected and Best share in the Workers table are totals since the pool first saw
+  each worker, kept across reconnects and pool restarts; hovering a heading or value now says
+  so, with the date. Share counts from a million up show in short form, such as 1.58 M, with
+  the full count on hover.
+
+
+  From 1.0.3: when the difficulty falls to 1 after a retarget and blocks come about every second, a block
   goes to whoever starts on the new tip first. While blocks come every few seconds, the pool
   now checks the node for a new block ten times a second instead of once.
 
