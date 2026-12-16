@@ -8,7 +8,7 @@ services:
       APP_PORT: 3000
 
   node:
-    image: ghcr.io/cdonnachie/cheetahcoin-core:2.5.0
+    image: ghcr.io/cdonnachie/cheetahcoin-core:2.5.0@sha256:e5cc582949e49bca63974cd3365d54ae78db45cbf438cad117449d38b06fcd02
     user: "1000:1000"
     restart: on-failure
     # Time for cheetahcoind to write its databases out on shutdown
@@ -29,7 +29,7 @@ services:
       RPC_ALLOW: "${NETWORK_IP}/16"
 
   web:
-    image: ghcr.io/cdonnachie/cheetahcoin-core-ui:1.0.0
+    image: ghcr.io/cdonnachie/cheetahcoin-core-ui:1.0.0@sha256:af1da500e94eb0892aa4020359e9d478cf5cccda5abe930d831e99d9915497f3
     # Starts as root only to give data/settings to 1000:1000 (an update creates it owned by
     # root), then drops to 1000:1000 before serving anything
     user: "0:0"
