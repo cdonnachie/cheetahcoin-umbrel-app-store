@@ -29,7 +29,7 @@ services:
       RPC_ALLOW: "${NETWORK_IP}/16"
 
   web:
-    image: ghcr.io/cdonnachie/cheetahcoin-core-ui:1.0.2@sha256:b07a1c457c07103d740cd29f7cbdef0c5a385106d1f786bceb011e69898ee2a8
+    image: ghcr.io/cdonnachie/cheetahcoin-core-ui:1.0.3@sha256:77d82e6221c4e0588388f406974f3bbc004edf2c4e0075335995ad2d2f9eed47
     # Starts as root only to give data/settings to 1000:1000 (an update creates it owned by
     # root), then drops to 1000:1000 before serving anything
     user: "0:0"

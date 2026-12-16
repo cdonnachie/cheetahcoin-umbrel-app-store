@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Cheetahcoin Core
-version: "2.5.0-patch.2"
+version: "2.5.0-patch.3"
 tagline: Run a full node of the Cheetahcoin network
 icon: https://raw.githubusercontent.com/ShorelineCrypto/cheetahcoin/master/src/qt/res/icons/bitcoin.png
 description: >-
@@ -23,7 +23,8 @@ description: >-
   can need "spike" difficulty. The dashboard shows the normal difficulty and how many blocks of
   each kind the network has made, with charts of the last 24 hours or 7 days. Its Wallet tab
   shows what the node's own wallet holds and its addresses, gives a new address to receive to
-  with its QR code, and encrypts, unlocks and locks the wallet; it cannot send. Its Connect
+  with its QR code, sends CHTA to another address, exports the private key of an address, and
+  encrypts, unlocks and locks the wallet. Its Connect
   tab has the P2P address and the RPC host, port, user and password that other apps use to
   reach the node, and its Settings tab changes peers and memory use.
 
@@ -31,14 +32,17 @@ description: >-
   The node is built from the Cheetahcoin Core source at the release tag, for x86 and ARM
   (Raspberry Pi).
 releaseNotes: >-
-  When the block before a retarget is a cheetah block, the difficulty falls to 1 and thousands
-  of near-free blocks come within hours. The chart summary now counts these difficulty resets
-  separately and leaves them out of the average time between blocks, which they pulled down
-  to under a minute.
+  The Wallet tab can now send. Enter an address and an amount, or tick Everything to empty the
+  wallet; Review shows the fee and what the recipient gets before anything is sent. An
+  encrypted wallet asks for its passphrase and is locked again straight after.
 
 
-  The Blocks found chart stays readable through such a reset: its scale stops at what ordinary
-  periods need, and a taller column is cut, marked with a break and labelled with its total.
+  Each address also has a Key button that shows its private key, for importing into another
+  wallet. The key hides itself after two minutes.
+
+
+  From 2.5.0-patch.2: difficulty resets are counted separately in the chart summary and the
+  Blocks found chart stays readable through them.
 developer: ShorelineCrypto
 website: http://www.cheetahcoin.org
 dependencies: []
