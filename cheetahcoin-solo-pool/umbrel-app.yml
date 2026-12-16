@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Cheetahcoin Solo Pool
-version: "1.0.4"
+version: "1.0.5"
 tagline: Solo mine Cheetahcoin on your own node
 icon: https://raw.githubusercontent.com/cdonnachie/cheetahcoin-umbrel-app-store/main/gallery/cheetahcoin-solo-pool/icon.png
 description: >-
@@ -34,20 +34,16 @@ description: >-
   The pool makes no connection anywhere but your node. Cheetahcoin Core has to be fully
   synchronised before the pool can hand out work.
 releaseNotes: >-
-  Accepted, Rejected and Best share in the Workers table are totals since the pool first saw
-  each worker, kept across reconnects and pool restarts; hovering a heading or value now says
-  so, with the date. Share counts from a million up show in short form, such as 1.58 M, with
-  the full count on hover.
+  The Network card shows the next retarget: its height, how many blocks away it is and about
+  when it comes at the current pace. If the block before a retarget is a cheetah block, the
+  normal difficulty falls to 1 and climbs back over the next hours; the card says so while it
+  happens.
 
 
-  From 1.0.3: when the difficulty falls to 1 after a retarget and blocks come about every second, a block
-  goes to whoever starts on the new tip first. While blocks come every few seconds, the pool
-  now checks the node for a new block ten times a second instead of once.
-
-
-  The Workers table has an Active column: how long each worker has been connected, with the
-  start time on hover. A miner back within 5 minutes, after a Wi-Fi drop or a pool restart,
-  keeps its time.
+  From 1.0.4: Accepted, Rejected and Best share in the Workers table are totals since the
+  pool first saw each worker, kept across reconnects and pool restarts; hovering a heading or
+  value says so, with the date. Share counts from a million up show in short form, such as
+  1.58 M, with the full count on hover.
 developer: Craig Donnachie
 website: http://www.cheetahcoin.org
 dependencies:
