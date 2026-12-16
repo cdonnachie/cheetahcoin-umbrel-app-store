@@ -1,0 +1,92 @@
+manifestVersion: 1.1
+id: cheetahcoin-core
+storage:
+  dataRoot: data
+category: crypto
+name: Cheetahcoin Core
+version: "2.5.0"
+tagline: Run a full node of the Cheetahcoin network
+icon: https://raw.githubusercontent.com/ShorelineCrypto/cheetahcoin/master/src/qt/res/icons/bitcoin.png
+description: >-
+  Run your own Cheetahcoin (CHTA) node. It downloads and checks every block of the
+  Cheetahcoin network and helps keep the network decentralised by relaying blocks and
+  transactions to other nodes.
+
+
+  The first sync takes several hours: there are more than five million blocks, and every one
+  is verified. Leave the app running until it has caught up.
+
+
+  The dashboard shows how far the node has synchronised, a globe of its peers, the mempool and
+  the latest blocks. Cheetahcoin's difficulty depends on each block's timestamp: four minutes
+  after a block, a "cheetah" block needs almost no work, and a block very soon after another
+  can need "spike" difficulty. The dashboard shows the normal difficulty and how many blocks of
+  each kind the network has made, with charts of the last 24 hours or 7 days. Its Wallet tab
+  shows what the node's own wallet holds and its addresses, gives a new address to receive to
+  with its QR code, and encrypts, unlocks and locks the wallet; it cannot send. Its Connect
+  tab has the P2P address and the RPC host, port, user and password that other apps use to
+  reach the node, and its Settings tab changes peers and memory use.
+
+
+  The node is built from the Cheetahcoin Core source at the release tag, for x86 and ARM
+  (Raspberry Pi).
+releaseNotes: >-
+  First release, with Cheetahcoin Core 2.5.0.
+developer: ShorelineCrypto
+website: http://www.cheetahcoin.org
+dependencies: []
+repo: https://github.com/ShorelineCrypto/cheetahcoin
+support: https://github.com/ShorelineCrypto/cheetahcoin/issues
+
+port: 7885
+gallery: []
+path: ""
+
+defaultUsername: ""
+defaultPassword: ""
+
+widgets:
+  - id: "stats"
+    type: "four-stats"
+    refresh: "5s"
+    endpoint: "web:3000/api/widget/stats"
+    link: ""
+    example:
+      type: "four-stats"
+      link: ""
+      items:
+        - title: "Connections"
+          text: "8"
+          subtext: "peers"
+        - title: "Mempool"
+          text: "1.2"
+          subtext: "kB"
+        - title: "Difficulty"
+          text: "41.2K"
+          subtext: "normal"
+        - title: "Block"
+          text: "5328692"
+          subtext: "main"
+  - id: "sync"
+    type: "text-with-progress"
+    refresh: "2s"
+    endpoint: "web:3000/api/widget/sync"
+    link: ""
+    example:
+      type: "text-with-progress"
+      link: ""
+      title: "Blockchain sync"
+      text: "83%"
+      progressLabel: "Block 4,420,000 of 5,328,692"
+      progress: 0.83
+# The chain can be downloaded again; the wallet cannot. wallet.dat stays in backups.
+backupIgnore:
+  - data/cheetahcoin/blocks/*
+  - data/cheetahcoin/chainstate/*
+  - data/cheetahcoin/debug.log
+  - data/cheetahcoin/*/blocks/*
+  - data/cheetahcoin/*/chainstate/*
+  - data/cheetahcoin/*/debug.log
+
+submitter: Craig Donnachie
+submission: https://github.com/cdonnachie/cheetahcoin-umbrel-app-store

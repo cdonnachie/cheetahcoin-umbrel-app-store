@@ -1,0 +1,51 @@
+manifestVersion: 1.1
+id: cheetahcoin-solo-pool
+storage:
+  dataRoot: data
+category: crypto
+name: Cheetahcoin Solo Pool
+version: "1.0.0"
+tagline: Solo mine Cheetahcoin on your own node
+icon: https://raw.githubusercontent.com/cdonnachie/cheetahcoin-umbrel-app-store/main/gallery/cheetahcoin-solo-pool/icon.png
+description: >-
+  A solo mining pool for Cheetahcoin (CHTA) that takes its work from the Cheetahcoin Core app
+  on your Umbrel. Point your SHA256 miners at it, from a Bitaxe to an ASIC, and each logs in
+  with its own Cheetahcoin address: a block it finds pays that address the whole reward.
+  There is no pool balance, no payout to wait for and no pool fee.
+
+
+  Cheetahcoin's difficulty depends on each block's timestamp. Four minutes after a block, a
+  "cheetah" block needs almost no work and goes to whoever is first; a block very soon after
+  another can need "spike" difficulty, which nothing mines. The pool works this out for every
+  job: it sends cheetah work the second it applies, lowers each miner's share difficulty while
+  it lasts so a winning hash is sent at once, and keeps its jobs off spike difficulty.
+
+
+  The pool checks every share and sets each miner's difficulty, so its page shows real
+  hashrates: how to connect a miner, the pool's hashrate, the expected time to a normal block
+  at that hashrate, each worker's shares and best share, and the blocks found as they mature.
+  Its charts show the hashrate of each worker, accepted and rejected shares, and how close the
+  best shares came to the normal difficulty, over 24 hours or 7 days. Its Settings set the
+  name written into each block and the difficulty new miners start at.
+
+
+  The pool makes no connection anywhere but your node. Cheetahcoin Core has to be fully
+  synchronised before the pool can hand out work.
+releaseNotes: >-
+  First release.
+developer: Craig Donnachie
+website: http://www.cheetahcoin.org
+dependencies:
+  - cheetahcoin-core
+repo: https://github.com/cdonnachie/cheetahcoin-solo-pool-docker
+support: https://github.com/cdonnachie/cheetahcoin-solo-pool-docker/issues
+
+port: 7886
+gallery: []
+path: ""
+
+defaultUsername: ""
+defaultPassword: ""
+
+submitter: Craig Donnachie
+submission: https://github.com/cdonnachie/cheetahcoin-umbrel-app-store
