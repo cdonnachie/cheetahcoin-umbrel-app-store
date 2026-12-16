@@ -8,7 +8,7 @@ services:
       APP_PORT: 3000
 
   pool:
-    image: ghcr.io/cdonnachie/cheetahcoin-solo-pool:1.0.5@sha256:8120328ea78bf9358ac34dc37f82a42dce1bcc10e1c81bd887c93d6e16ad8932
+    image: ghcr.io/cdonnachie/cheetahcoin-solo-pool:1.0.6@sha256:c87c04935d9d95884a9c9ac09012a755d184ad26538a975de6d219fea46b6b4a
     user: "1000:1000"
     restart: on-failure
     stop_grace_period: 30s
