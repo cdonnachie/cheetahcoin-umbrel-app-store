@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Cheetahcoin Core
-version: "2.5.0"
+version: "2.5.0-patch.1"
 tagline: Run a full node of the Cheetahcoin network
 icon: https://raw.githubusercontent.com/ShorelineCrypto/cheetahcoin/master/src/qt/res/icons/bitcoin.png
 description: >-
@@ -31,6 +31,13 @@ description: >-
   The node is built from the Cheetahcoin Core source at the release tag, for x86 and ARM
   (Raspberry Pi).
 releaseNotes: >-
+  The Blocks found chart stays readable when the difficulty falls to 1 and thousands of blocks
+  come within hours, as it does when the block before a retarget is a cheetah block: its scale
+  stops at what ordinary periods need, and a taller column is cut, marked with a break and
+  labelled with its total. A single block of any kind now always shows; before, one spike block
+  beside such a column drew under a pixel high.
+
+
   First release, with Cheetahcoin Core 2.5.0.
 developer: ShorelineCrypto
 website: http://www.cheetahcoin.org
