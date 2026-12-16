@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Cheetahcoin Solo Pool
-version: "1.0.0"
+version: "1.0.2"
 tagline: Solo mine Cheetahcoin on your own node
 icon: https://raw.githubusercontent.com/cdonnachie/cheetahcoin-umbrel-app-store/main/gallery/cheetahcoin-solo-pool/icon.png
 description: >-
@@ -17,8 +17,9 @@ description: >-
   Cheetahcoin's difficulty depends on each block's timestamp. Four minutes after a block, a
   "cheetah" block needs almost no work and goes to whoever is first; a block very soon after
   another can need "spike" difficulty, which nothing mines. The pool works this out for every
-  job: it sends cheetah work the second it applies, lowers each miner's share difficulty while
-  it lasts so a winning hash is sent at once, and keeps its jobs off spike difficulty.
+  job: it claims cheetah work as early as other pools do, lowers each miner's share difficulty
+  while a job is that easy so a winning hash is sent at once, and keeps its jobs off spike
+  difficulty.
 
 
   The pool checks every share and sets each miner's difficulty, so its page shows real
@@ -26,13 +27,28 @@ description: >-
   at that hashrate, each worker's shares and best share, and the blocks found as they mature.
   Its charts show the hashrate of each worker, accepted and rejected shares, and how close the
   best shares came to the normal difficulty, over 24 hours or 7 days. Its Settings set the
-  name written into each block and the difficulty new miners start at.
+  name written into each block, the difficulty new miners start at and how early cheetah work
+  starts.
 
 
   The pool makes no connection anywhere but your node. Cheetahcoin Core has to be fully
   synchronised before the pool can hand out work.
 releaseNotes: >-
-  First release.
+  Cheetah blocks go to whoever is first, and other miners claim them 26 seconds before the
+  four minutes are up, with a timestamp that far ahead, which every node accepts. The pool now
+  does the same by default; Settings has the number of seconds, from 0 to 26.
+
+
+  While a job's difficulty is below a miner's usual share difficulty (cheetah work, and the
+  normal difficulty itself, which can fall to single figures for hours), the miner gets a far
+  lower share difficulty for that job, so a winning hash is sent at once, and its usual one
+  comes back afterwards. Before, a fall in the normal difficulty left the miner at a low
+  difficulty, sending dozens of shares a second, long after it had risen again.
+
+
+  A block the node answers with "inconclusive" is now checked against the chain; before, it was
+  shown as stale even if it had joined the chain. Each block on the chain in Blocks found links
+  to the Cheetahcoin explorer. A reward matures in about 3 hours, not 8 as the page said.
 developer: Craig Donnachie
 website: http://www.cheetahcoin.org
 dependencies:
