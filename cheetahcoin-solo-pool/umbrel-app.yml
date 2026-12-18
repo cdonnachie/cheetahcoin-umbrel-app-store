@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Cheetahcoin Solo Pool
-version: "1.0.9"
+version: "1.0.10"
 tagline: Solo mine Cheetahcoin on your own node
 icon: https://raw.githubusercontent.com/cdonnachie/cheetahcoin-umbrel-app-store/main/gallery/cheetahcoin-solo-pool/icon.png
 description: >-
@@ -34,14 +34,14 @@ description: >-
   The pool makes no connection anywhere but your node. Cheetahcoin Core has to be fully
   synchronised before the pool can hand out work.
 releaseNotes: >-
-  The Blocks found tab shows 10 blocks a page by default, with 25 and 50 to choose from, so
-  the page buttons are no longer a long scroll away. On a phone the four tabs now fit without
-  a sideways scrollbar.
+  The Charts tab has a new Reaction to new blocks table: how quickly the pool notices each new
+  block, gets the new work to your miners, and gets the first share back. It matters after a
+  difficulty reset, when blocks come every fraction of a second and the first miner on each
+  new one takes it. The pool keeps the last 10,000 blocks' timings, so they survive updates.
 
 
-  From 1.0.8: the Blocks found tab shows blocks on the chain by default. A filter above the
-  table switches to blocks off the chain (stale, orphaned or rejected) or to all of them, with
-  a count on each.
+  From 1.0.9: the Blocks found tab shows 10 blocks a page by default, with 25 and 50 to choose
+  from, and on a phone the four tabs fit without a sideways scrollbar.
 developer: Craig Donnachie
 website: http://www.cheetahcoin.org
 dependencies:
