@@ -7,6 +7,9 @@ export APP_CHEETAHCOIN_NETWORK="main"
 # the Umbrel network.
 export APP_CHEETAHCOIN_P2P_PORT="8537"
 export APP_CHEETAHCOIN_RPC_PORT="8536"
+# ZeroMQ block and transaction notifications (hashblock, hashtx, rawblock, rawtx), on the
+# Umbrel network only
+export APP_CHEETAHCOIN_ZMQ_PORT="28536"
 
 export APP_CHEETAHCOIN_RPC_USER="umbrel"
 # From this app's own id, not ${app_entropy_identifier}: umbreld sources this file for each app

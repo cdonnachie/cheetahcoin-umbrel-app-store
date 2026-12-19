@@ -8,7 +8,7 @@ services:
       APP_PORT: 3000
 
   node:
-    image: ghcr.io/cdonnachie/cheetahcoin-core:2.5.0@sha256:e5cc582949e49bca63974cd3365d54ae78db45cbf438cad117449d38b06fcd02
+    image: ghcr.io/cdonnachie/cheetahcoin-core:2.5.0-1@sha256:d7e323e0a0c5bc54f270d71b3da5e7adec7f43ad164f436d28a529c0b05fe70e
     user: "1000:1000"
     restart: on-failure
     # Time for cheetahcoind to write its databases out on shutdown
@@ -27,9 +27,11 @@ services:
       RPC_USER: "${APP_CHEETAHCOIN_RPC_USER}"
       RPC_PASS: "${APP_CHEETAHCOIN_RPC_PASS}"
       RPC_ALLOW: "${NETWORK_IP}/16"
+      # Not published to the host: other apps on the Umbrel reach it at APP_CHEETAHCOIN_NODE_HOST
+      ZMQ_PORT: "${APP_CHEETAHCOIN_ZMQ_PORT}"
 
   web:
-    image: ghcr.io/cdonnachie/cheetahcoin-core-ui:1.0.3@sha256:77d82e6221c4e0588388f406974f3bbc004edf2c4e0075335995ad2d2f9eed47
+    image: ghcr.io/cdonnachie/cheetahcoin-core-ui:1.0.4@sha256:f1bebf1c3e9f22a67d3dcec5a4f69b40c5db089172698d95fbc567e6629514db
     # Starts as root only to give data/settings to 1000:1000 (an update creates it owned by
     # root), then drops to 1000:1000 before serving anything
     user: "0:0"

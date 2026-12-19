@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Cheetahcoin Core
-version: "2.5.0-patch.3"
+version: "2.5.0-patch.4"
 tagline: Run a full node of the Cheetahcoin network
 icon: https://raw.githubusercontent.com/ShorelineCrypto/cheetahcoin/master/src/qt/res/icons/bitcoin.png
 description: >-
@@ -32,17 +32,13 @@ description: >-
   The node is built from the Cheetahcoin Core source at the release tag, for x86 and ARM
   (Raspberry Pi).
 releaseNotes: >-
-  The Wallet tab can now send. Enter an address and an amount, or tick Everything to empty the
-  wallet; Review shows the fee and what the recipient gets before anything is sent. An
-  encrypted wallet asks for its passphrase and is locked again straight after.
+  The node now publishes new blocks and transactions over ZeroMQ, on port 28536 inside the Umbrel
+  network, for other apps that want to hear about them straight away. The port is not opened on
+  your home network.
 
 
-  Each address also has a Key button that shows its private key, for importing into another
-  wallet. The key hides itself after two minutes.
-
-
-  From 2.5.0-patch.2: difficulty resets are counted separately in the chart summary and the
-  Blocks found chart stays readable through them.
+  The dashboard's block ages and its Latest block tile now count up every second, instead of
+  staying as they were until the next block arrived.
 developer: ShorelineCrypto
 website: http://www.cheetahcoin.org
 dependencies: []
