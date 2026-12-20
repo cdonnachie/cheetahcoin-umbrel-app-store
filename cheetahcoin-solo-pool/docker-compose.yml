@@ -8,7 +8,7 @@ services:
       APP_PORT: 3000
 
   pool:
-    image: ghcr.io/cdonnachie/cheetahcoin-solo-pool:1.0.10@sha256:6678d12c24b7b91e7a681e60aaccb28edbef57abafc4abcb2b8f3149621ec50f
+    image: ghcr.io/cdonnachie/cheetahcoin-solo-pool:1.0.11@sha256:55c83c524e20c049cddfe094eecf38bf6007c0ab46d1dce5055442ce09eee47f
     user: "1000:1000"
     restart: on-failure
     stop_grace_period: 30s
@@ -23,6 +23,9 @@ services:
       RPC_USER: "${APP_CHEETAHCOIN_RPC_USER}"
       RPC_PASS: "${APP_CHEETAHCOIN_RPC_PASS}"
       STRATUM_PORT: "${APP_CHEETAHCOIN_SOLO_POOL_STRATUM_PORT}"
+      # New blocks pushed by the node (Cheetahcoin Core 2.5.0-patch.4 and later); the pool keeps
+      # checking the tip itself until the feed has proved itself
+      ZMQ_URL: "tcp://${APP_CHEETAHCOIN_NODE_HOST}:${APP_CHEETAHCOIN_ZMQ_PORT}"
       # Only requests through the proxy with the Umbrel login may change settings. umbrelOS 1.x
       # runs it on the host, so it connects from the network gateway; older versions ran it as
       # this container.
