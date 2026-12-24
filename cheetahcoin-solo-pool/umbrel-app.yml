@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Cheetahcoin Solo Pool
-version: "1.0.13"
+version: "1.0.14"
 tagline: Solo mine Cheetahcoin on your own node
 icon: https://raw.githubusercontent.com/cdonnachie/cheetahcoin-umbrel-app-store/main/gallery/cheetahcoin-solo-pool/icon.png
 description: >-
@@ -34,7 +34,10 @@ description: >-
   The pool makes no connection anywhere but your node. Cheetahcoin Core has to be fully
   synchronised before the pool can hand out work.
 releaseNotes: >-
-  Fixes lost blocks during a difficulty reset. Other miners stamp their blocks up to 30 seconds
+  Blocks on the Blocks found tab now open in the chta.explorerhub.net explorer.
+
+
+  From 1.0.13: fixes lost blocks during a difficulty reset. Other miners stamp their blocks up to 30 seconds
   ahead of the clock, and when every timestamp the pool could use behind that would make the block
   a "spike", it sent miners work at an impossible difficulty. At difficulty 4096 in the last reset
   that was most of the blocks. It now moves the timestamp forward to one that is not a spike.

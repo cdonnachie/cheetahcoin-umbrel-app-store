@@ -31,7 +31,7 @@ services:
       ZMQ_PORT: "${APP_CHEETAHCOIN_ZMQ_PORT}"
 
   web:
-    image: ghcr.io/cdonnachie/cheetahcoin-core-ui:1.0.4@sha256:f1bebf1c3e9f22a67d3dcec5a4f69b40c5db089172698d95fbc567e6629514db
+    image: ghcr.io/cdonnachie/cheetahcoin-core-ui:1.0.5@sha256:db0e5487d3be24743be17a995aa4922bb4b8853edfac58343b7c1a97d8af86c4
     # Starts as root only to give data/settings to 1000:1000 (an update creates it owned by
     # root), then drops to 1000:1000 before serving anything
     user: "0:0"

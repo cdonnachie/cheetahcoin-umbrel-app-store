@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Cheetahcoin Core
-version: "2.5.0-patch.4"
+version: "2.5.0-patch.5"
 tagline: Run a full node of the Cheetahcoin network
 icon: https://raw.githubusercontent.com/ShorelineCrypto/cheetahcoin/master/src/qt/res/icons/bitcoin.png
 description: >-
@@ -32,6 +32,10 @@ description: >-
   The node is built from the Cheetahcoin Core source at the release tag, for x86 and ARM
   (Raspberry Pi).
 releaseNotes: >-
+  The dashboard now links to the chta.explorerhub.net explorer: click a block in Latest blocks,
+  an address in the wallet, or the transaction shown after a send to open it there.
+
+
   The node now publishes new blocks and transactions over ZeroMQ, on port 28536 inside the Umbrel
   network, for other apps that want to hear about them straight away. The port is not opened on
   your home network.
