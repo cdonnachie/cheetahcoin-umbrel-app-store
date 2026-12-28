@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Cheetahcoin Solo Pool
-version: "1.0.14"
+version: "1.0.15"
 tagline: Solo mine Cheetahcoin on your own node
 icon: https://raw.githubusercontent.com/cdonnachie/cheetahcoin-umbrel-app-store/main/gallery/cheetahcoin-solo-pool/icon.png
 description: >-
@@ -34,19 +34,9 @@ description: >-
   The pool makes no connection anywhere but your node. Cheetahcoin Core has to be fully
   synchronised before the pool can hand out work.
 releaseNotes: >-
-  Blocks on the Blocks found tab now open in the chta.explorerhub.net explorer.
-
-
-  From 1.0.13: fixes lost blocks during a difficulty reset. Other miners stamp their blocks up to 30 seconds
-  ahead of the clock, and when every timestamp the pool could use behind that would make the block
-  a "spike", it sent miners work at an impossible difficulty. At difficulty 4096 in the last reset
-  that was most of the blocks. It now moves the timestamp forward to one that is not a spike.
-  The pool also saves its files in the background, so it no longer pauses just after finding a
-  block, and stops checking on stale blocks long left behind.
-
-
-  From 1.0.9: the Blocks found tab shows 10 blocks a page by default, with 25 and 50 to choose
-  from, and on a phone the four tabs fit without a sideways scrollbar.
+  The best share's percentage is now of the network difficulty of the share's own job. The
+  difficulty changes from block to block, so against the current difficulty an older share
+  could show over 100% without having been a block.
 developer: Craig Donnachie
 website: http://www.cheetahcoin.org
 dependencies:
