@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Cheetahcoin Solo Pool
-version: "1.0.17"
+version: "1.0.18"
 tagline: Solo mine Cheetahcoin on your own node
 icon: https://raw.githubusercontent.com/cdonnachie/cheetahcoin-umbrel-app-store/main/gallery/cheetahcoin-solo-pool/icon.png
 description: >-
@@ -34,9 +34,9 @@ description: >-
   The pool makes no connection anywhere but your node. Cheetahcoin Core has to be fully
   synchronised before the pool can hand out work.
 releaseNotes: >-
-  The Pool hashrate tile also shows the average over the last hour, 6 hours and 24 hours,
-  under the 10-minute figure. The averages count only the time the pool was running, so a
-  restart of the app doesn't pull them down.
+  Blocks found per worker: the Workers tab has a Blocks column, and the Blocks found tab
+  opens with a table of each worker's blocks on the chain over the last hour, 6, 12 and 24
+  hours, 7 days and all time, with what each has earned.
 developer: Craig Donnachie
 website: http://www.cheetahcoin.org
 dependencies:
